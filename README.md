@@ -17,7 +17,7 @@ Most automated translation tools strip out CSS, break drop caps, or scramble cha
 1. Clone the repository and install the dependencies (using a virtual environment is optional, though recommended):
 
 ```powershell
-git clone [https://github.com/R869fa/gem-translator.git](https://github.com/R869fa/gem-translator.git)
+git clone https://github.com/R869fa/gem-translator.git
 cd gem-translator
 pip install -r requirements.txt
 ```
