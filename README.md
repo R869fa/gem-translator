@@ -1,42 +1,52 @@
-# Gem Translator
+# gem-translator
 
-A literary **.epub** book translator powered by the Google Gemini API, engineered to preserve 100% of the original HTML/CSS structure (drop caps, italics, bold text, `<br/>` line breaks, custom fonts, and Table of Contents navigation) while maintaining narrative consistency.
+A command-line Python script for translating `.epub` books using the Gemini API without breaking the original layout.
 
-## Features
+Most automated translation tools strip out CSS, break drop caps, or scramble chapters. This script unpacks the EPUB, extracts only the text inside paragraph and heading tags (converting inline italics, bold text, and `<br/>` tags to Markdown), translates in chunks to keep narrative context, and rebuilds the archive with the original styles and table of contents intact.
 
-- **DOM-Preserving Translation:** Extracts and reinjects only translatable text nodes without corrupting stylesheets, drop caps, internal `<br/>` breaks, or chapter anchors.
-- **Dynamic Model Queue & Error Triage:** Rotates across multiple API keys and dynamically reorders models in real time—demoting models to the back of the queue after 2 quota errors (`429 RESOURCE_EXHAUSTED`) or 4 transient failures (`503 UNAVAILABLE` / network resets).
-- **Automatic Checkpointing:** Saves translation progress paragraph-by-paragraph into a JSON file (`*_checkpoint.json`), allowing seamless pause and resume without wasting API quota.
-- **Alignment Safeguard:** Validates exact `[P_XXXXX]` markers on every batch; if a block misaligns, it automatically falls back to paragraph-by-paragraph translation.
-- **Customizable System Prompts:** Supports domain-specific glossaries and style guides via the `--prompt` CLI flag.
+## What it does
 
-## Installation
+- **Keeps formatting intact:** Leaves stylesheets, custom fonts, drop cap classes, and chapter links untouched.
+- **Key & model rotation:** Cycles through multiple API keys and moves models to the back of the queue if they hit rate limits (`429`) twice or network/server errors (`503`) four times.
+- **Resumable progress:** Saves translated paragraphs to a `*_checkpoint.json` file after every batch, so you can stop and resume anytime without re-translating what's already done.
+- **Paragraph fallback:** Tracks paragraphs with `[P_XXXXX]` markers. If a batch comes back misaligned, it automatically retries that chunk one paragraph at a time.
+- **Custom prompts:** Pass your own glossary or style instructions via `--prompt` (includes a general literary PT-BR prompt and a Warhammer 40k glossary).
 
-1. Clone the repository and navigate into the directory:
+## Setup
 
-   git clone https://github.com/R869fa/gem-translator.git
-   cd gem-translator
+1. Clone the repo and enter the folder:
 
-2. Create and activate a virtual environment:
+```powershell
+git clone [https://github.com/R869fa/gem-translator.git](https://github.com/R869fa/gem-translator.git)
+cd gem-translator
+```
 
-   python -m venv venv
-   .\venv\Scripts\Activate.ps1
-   pip install -r requirements.txt
+2. Create a virtual environment and install the dependencies:
 
-3. Configure your API keys:
+```powershell
+python -m venv venv
+.\venv\Scripts\Activate.ps1
+pip install -r requirements.txt
+```
 
-   copy .env.example .env
+3. Copy `.env.example` to `.env` and add your Google AI Studio API keys (comma-separated) and model list:
 
-   Open `.env` and add one or more Google AI Studio API keys separated by commas.
+```powershell
+copy .env.example .env
+```
 
 ## Usage
 
-**Default translation (general literary PT-BR):**
+Translate a book using the default prompt (`prompts/general_literary_ptbr.txt`):
 
-   python main.py "path/to/book.epub"
+```powershell
+python main.py "path/to/book.epub"
+```
 
-**Using a custom prompt/glossary (e.g., Warhammer 40k / Horus Heresy):**
+Use a custom prompt and output filename suffix:
 
-   python main.py "path/to/book.epub" --prompt prompts/warhammer_ptbr.txt
+```powershell
+python main.py "path/to/book.epub" --prompt prompts/warhammer_ptbr.txt --suffix _PTBR
+```
 
-The translated book will be generated in the same directory with the `_PTBR.epub` suffix.
+By default, the output file is saved in the same folder with `_translated.epub` appended to the original name.
