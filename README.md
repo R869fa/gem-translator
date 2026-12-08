@@ -14,22 +14,15 @@ Most automated translation tools strip out CSS, break drop caps, or scramble cha
 
 ## Setup
 
-1. Clone the repo and enter the folder:
+Clone the repository and install the dependencies (using a virtual environment is optional, though recommended):
 
 ```powershell
 git clone [https://github.com/R869fa/gem-translator.git](https://github.com/R869fa/gem-translator.git)
 cd gem-translator
-```
-
-2. Create a virtual environment and install the dependencies:
-
-```powershell
-python -m venv venv
-.\venv\Scripts\Activate.ps1
 pip install -r requirements.txt
 ```
 
-3. Copy `.env.example` to `.env` and add your Google AI Studio API keys (comma-separated) and model list:
+Then copy `.env.example` to `.env` and add your Google AI Studio API keys (comma-separated) and model list:
 
 ```powershell
 copy .env.example .env
