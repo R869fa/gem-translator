@@ -1,0 +1,5 @@
+google-genai
+beautifulsoup4
+lxml
+python-dotenv
+rich
