@@ -22,9 +22,9 @@ cd gem-translator
 pip install -r requirements.txt
 ```
 
-2. Get a free API key from [Google AI Studio](https://aistudio.google.com/apikey).
+2. Generate a free API key at [Google AI Studio](https://aistudio.google.com/apikey).
 
-3. Copy `.env.example` to `.env` and paste your API key(s) (comma-separated) along with your preferred Gemini models:
+3. Copy `.env.example` to `.env` and add your API key(s) (comma-separated) and preferred Gemini models:
 
 ```powershell
 copy .env.example .env
