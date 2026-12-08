@@ -10,11 +10,11 @@ Most automated translation tools strip out CSS, break drop caps, or scramble cha
 - **Key & model rotation:** Cycles through multiple API keys and moves models to the back of the queue if they hit rate limits (`429`) twice or network/server errors (`503`) four times.
 - **Resumable progress:** Saves translated paragraphs to a `*_checkpoint.json` file after every batch, so you can stop and resume anytime without re-translating what's already done.
 - **Paragraph fallback:** Tracks paragraphs with `[P_XXXXX]` markers. If a batch comes back misaligned, it automatically retries that chunk one paragraph at a time.
-- **Custom prompts:** Pass your own glossary or style instructions via `--prompt` (includes a general literary PT-BR prompt and a Warhammer 40k glossary).
+- **Custom prompts:** Pass your own target language, style rules, or glossary via `--prompt`. The files inside `prompts/` (`general_literary_ptbr.txt` and my personal prompt `warhammer_ptbr.txt`) are included as ready-to-use examples you can copy and adapt.
 
 ## Setup
 
-Clone the repository and install the dependencies (using a virtual environment is optional, though recommended):
+1. Clone the repository and install the dependencies (using a virtual environment is optional, though recommended):
 
 ```powershell
 git clone [https://github.com/R869fa/gem-translator.git](https://github.com/R869fa/gem-translator.git)
@@ -22,7 +22,9 @@ cd gem-translator
 pip install -r requirements.txt
 ```
 
-Then copy `.env.example` to `.env` and add your Google AI Studio API keys (comma-separated) and model list:
+2. Get a free API key from [Google AI Studio](https://aistudio.google.com/apikey).
+
+3. Copy `.env.example` to `.env` and paste your API key(s) (comma-separated) along with your preferred Gemini models:
 
 ```powershell
 copy .env.example .env
@@ -30,13 +32,13 @@ copy .env.example .env
 
 ## Usage
 
-Translate a book using the default prompt (`prompts/general_literary_ptbr.txt`):
+Translate a book using the default example prompt (`prompts/general_literary_ptbr.txt`):
 
 ```powershell
 python main.py "path/to/book.epub"
 ```
 
-Use a custom prompt and output filename suffix:
+Use a custom prompt/glossary (such as the included Warhammer 40k example) and set a custom output filename suffix:
 
 ```powershell
 python main.py "path/to/book.epub" --prompt prompts/warhammer_ptbr.txt --suffix _PTBR
